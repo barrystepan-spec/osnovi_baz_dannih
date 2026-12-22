@@ -1,0 +1,27 @@
+digraph Library {
+  graph [rankdir=TB, bgcolor="#f7f9fc", pad="0.35", nodesep="0.5", ranksep="1.1", splines=polyline, fontname="DejaVu Sans", label="Библиотека · логическая модель (9 сущностей + техническая очередь)", labelloc=t, fontsize=18, fontcolor="#16263f"];
+  node [shape=record, style="rounded,filled", color="#91a7c0", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=10, margin="0.13,0.12"];
+  edge [color="#64748b", arrowsize=0.65, fontsize=9, fontname="DejaVu Sans"];
+  genre [label="{ЖАНР / genre|PK название}"];
+  book [label="{КНИГА / book|PK ISBN|Название; Год; Признак зала|FK жанр}"];
+  copy [label="{ЭКЗЕМПЛЯР / book_copy|PK ISBN + инв. номер|UK инв. номер|Состояние; Статус|FK зал; FK (зал, стеллаж)}",fillcolor="#e9f5ff"];
+  hall [label="{ЗАЛ / hall|PK название|Вместимость}"];
+  shelf [label="{СТЕЛЛАЖ / shelf|PK зал + номер|Вместимость}",fillcolor="#e9f5ff"];
+  reader [label="{ЧИТАТЕЛЬ / reader|PK номер билета|ФИО; Дата рождения|Тип; Дата регистрации}"];
+  phone [label="{ТЕЛЕФОН / reader_phone|PK номер|FK номер билета}"];
+  employee [label="{СОТРУДНИК / employee|PK табельный номер|ФИО; Должность|FK зал (необязательно)}"];
+  loan [label="{ВЫДАЧА / loan|PK ID|FK читатель; экземпляр; сотрудник|Даты; Срок; Штраф|Продления; Место выдачи}",fillcolor="#e8fff4"];
+  reserve [label="{ОЧЕРЕДЬ / reservation|PK ID|FK книга; читатель|Дата; Статус}",fillcolor="#fff4df"];
+  genre -> book [label="1:N"];
+  book -> copy [label="1:N"];
+  hall -> shelf [label="1:N"];
+  hall -> copy [label="1:N"];
+  shelf -> copy [label="0:N"];
+  hall -> employee [label="0:N"];
+  reader -> phone [label="1:N"];
+  reader -> loan [label="1:N"];
+  employee -> loan [label="1:N"];
+  copy -> loan [label="1:N (история)"];
+  book -> reserve [label="1:N",style=dashed];
+  reader -> reserve [label="1:N",style=dashed];
+}

@@ -1,0 +1,19 @@
+digraph pvz_conceptual {
+ graph [rankdir=LR,bgcolor="white",fontname="DejaVu Sans",labelloc=t,label="ПВЗ — концептуальная ER-модель",nodesep=0.5,ranksep=0.7];
+ node [fontname="DejaVu Sans",style="filled",fillcolor="#e0f2fe"];
+ parcel [shape=box,label="Посылка\nID, трек, получатель, вес, размер, приёмка"];
+ cell [shape=box,label="Ячейка\nID, номер, размер, зона, неисправность"];
+ status [shape=box,label="Статус\nкод, название, порядок"];
+ operator [shape=box,label="Оператор\nID, логин, ФИО, активность, роль"];
+ operation [shape=box,label="Операция\nID, тип, время, комментарий, ячейка?"];
+ has_status [shape=diamond,label="имеет статус",fillcolor="#fef3c7"];
+ stored [shape=diamond,label="хранится",fillcolor="#fef3c7"];
+ journal [shape=diamond,label="история",fillcolor="#fef3c7"];
+ performed [shape=diamond,label="оформил",fillcolor="#fef3c7"];
+ used_cell [shape=diamond,label="ячейка\nразмещения",fillcolor="#fef3c7"];
+ status -> has_status [label="1",dir=none]; has_status -> parcel [label="M",dir=none];
+ cell -> stored [label="0..1",dir=none]; stored -> parcel [label="0..1",dir=none];
+ parcel -> journal [label="1",dir=none]; journal -> operation [label="M",dir=none];
+ operator -> performed [label="1",dir=none]; performed -> operation [label="M",dir=none];
+ cell -> used_cell [label="1",dir=none]; used_cell -> operation [label="M",dir=none];
+}

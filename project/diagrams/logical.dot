@@ -1,1 +1,14 @@
-digraph PVZ { rankdir=LR; node [shape=box]; status -> package [label="1:N"]; cell -> package [label="0..1:0..1"]; package -> operation [label="1:N"]; operator -> operation [label="1:N"]; status -> operation [label="1:N"]; }
+digraph pvz_logical {
+ graph [rankdir=LR,bgcolor="white",fontname="DejaVu Sans",labelloc=t,label="ПВЗ — логическая схема",nodesep=0.6,ranksep=0.8];
+ node [shape=record,fontname="DejaVu Sans",style=filled,fillcolor="#e0f2fe"];
+ status [label="{parcel_status|code PK\lname UQ\lsort_order UQ\l}"];
+ cell [label="{storage_cell|id PK\lnumber UQ\lsize_code\lzone\lis_faulty\l}"];
+ operator [label="{pvz_operator|id PK\llogin UQ\lfull_name\lis_active\lrole_code\l}"];
+ parcel [label="{parcel|id PK\ltrack_number UQ\lrecipient_name\lrecipient_phone\lweight_kg\lsize_code\lreceived_at\lstatus_code FK\lcell_id FK UQ NULL\l}"];
+ event [label="{parcel_operation|id PK\lparcel_id FK\loperator_id FK\loperation_type\loperated_at\lcell_id FK NULL\lcomment\l}"];
+ status -> parcel [label="1:M"];
+ cell -> parcel [label="0..1 : 0..1"];
+ parcel -> event [label="1:M"];
+ operator -> event [label="1:M"];
+ cell -> event [label="1:M (historical)"];
+}

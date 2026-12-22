@@ -14,7 +14,7 @@
 
 ## Схема
 
-[Концептуальная ER-диаграмма Чена](diagrams/conceptual.svg) · [Логическая Crow's Foot](diagrams/logical.svg) · [исходники Graphviz](diagrams/)
+[Концептуальная ER-диаграмма Чена](diagrams/conceptual.svg) · [Логическая Crow's Foot](diagrams/logical.svg) · [исходники Graphviz](diagrams/conceptual.dot)
 
 ![Логическая схема](diagrams/logical.svg)
 

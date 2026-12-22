@@ -1,0 +1,45 @@
+name: PostgreSQL coursework checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project/**'
+      - '.github/workflows/pvz-postgres.yml'
+  pull_request:
+    paths:
+      - 'project/**'
+      - '.github/workflows/pvz-postgres.yml'
+
+jobs:
+  sql-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pvz_course
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pvz_course"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install psql client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Create schema
+        run: psql -h localhost -U postgres -d pvz_course -v ON_ERROR_STOP=1 -f project/sql/01_schema.sql
+      - name: Insert example dataset
+        run: psql -h localhost -U postgres -d pvz_course -v ON_ERROR_STOP=1 -f project/sql/02_seed.sql
+      - name: Run operational queries
+        run: psql -h localhost -U postgres -d pvz_course -v ON_ERROR_STOP=1 -f project/sql/03_queries.sql
+      - name: Test expected valid workflows
+        run: psql -h localhost -U postgres -d pvz_course -v ON_ERROR_STOP=1 -f project/tests/01_positive.sql
+      - name: Test rejected invalid workflows
+        run: psql -h localhost -U postgres -d pvz_course -v ON_ERROR_STOP=1 -f project/tests/02_negative.sql
